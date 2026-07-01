@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday!</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(-45deg,#ff6b6b,#ff9a8b,#fbc2eb,#a18cd1);
+    background-size:400% 400%;
+    animation:gradientBG 10s ease infinite;
+    overflow:hidden;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    text-align:center;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(12px);
+    border-radius:25px;
+    padding:50px;
+    width:90%;
+    max-width:800px;
+    color:white;
+    box-shadow:0 8px 32px rgba(0,0,0,0.25);
+}
+
+h1{
+    font-size:4rem;
+    margin-bottom:15px;
+    animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+}
+
+.name{
+    font-size:2.8rem;
+    color:#fff700;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.message{
+    font-size:1.2rem;
+    line-height:1.8;
+    margin-top:20px;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 35px;
+    border:none;
+    border-radius:50px;
+    background:#fff;
+    color:#ff4081;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#surprise{
+    display:none;
+    margin-top:25px;
+    font-size:1.3rem;
+    color:#fff700;
+    font-weight:bold;
+}
+
+.balloon{
+    position:absolute;
+    bottom:-150px;
+    width:80px;
+    height:100px;
+    border-radius:50%;
+    animation:float 10s infinite linear;
+}
+
+.balloon::before{
+    content:'';
+    position:absolute;
+    width:2px;
+    height:120px;
+    background:white;
+    left:50%;
+    top:100px;
+}
+
+.balloon:nth-child(1){
+    left:10%;
+    background:#ff4d4d;
+    animation-duration:8s;
+}
+
+.balloon:nth-child(2){
+    left:30%;
+    background:#00e5ff;
+    animation-duration:10s;
+}
+
+.balloon:nth-child(3){
+    left:60%;
+    background:#ffff00;
+    animation-duration:12s;
+}
+
+.balloon:nth-child(4){
+    left:85%;
+    background:#7fff00;
+    animation-duration:9s;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(0);
+    }
+    100%{
+        transform:translateY(-120vh);
+    }
+}
+
+.footer{
+    margin-top:30px;
+    font-size:1rem;
+    opacity:0.9;
+}
+
+@media(max-width:768px){
+    h1{
+        font-size:2.5rem;
+    }
+
+    .name{
+        font-size:2rem;
+    }
+
+    .message{
+        font-size:1rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+
+<div class="container">
+
+    <h1>🎂 Happy Birthday 🎂</h1>
+
+    <div class="name">TO ME</div>
+
+    <div class="message">
+        Wishing you a day filled with happiness,
+        laughter, success, and unforgettable memories.
+        May this year bring new opportunities,
+        good health, prosperity, and endless joy.
+        Enjoy your special day to the fullest!
+    </div>
+
+    <button onclick="showWish()">🎁 Open Birthday Surprise</button>
+
+    <div id="surprise">
+        ✨ May all your dreams come true and your future shine brighter than ever! ✨
+    </div>
+
+    <div class="footer">
+        Made with ❤️ for Your Special Day
+    </div>
+
+</div>
+
+<script>
+function showWish(){
+    document.getElementById("surprise").style.display="block";
+
+    setTimeout(()=>{
+        alert("🎉 Happy Birthday! Have an amazing year ahead! 🎂");
+    },500);
+}
+
+</script>
+
+</body>
+</html>
